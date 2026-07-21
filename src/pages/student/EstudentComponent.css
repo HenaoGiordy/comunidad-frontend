@@ -1,0 +1,11 @@
+.container-student {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.table-container{
+    width: 50%;
+    margin-top: 20px;
+}
