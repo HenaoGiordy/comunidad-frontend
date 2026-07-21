@@ -1,30 +1,29 @@
-import type { ReactNode } from "react";
+import { Outlet } from 'react-router-dom'
 import { Sidebar } from "../sidebar/SideBar";
 import "./Layout.css";
 import type { navLinks } from "../sidebar/navlinks.interface";
 
 interface Props {
     title: string;
-    children: ReactNode;
 }
 
 const links : navLinks[] = [
     {
-        label: "Inicio",
-        url: "/inicio"
+        label: "student",
+        url: "/student"
     },
     {
-        label: "Perfil",
-        url: "/perfil"
+        label: "teacher",
+        url: "/teacher"
     }
 
 ]
 
-export function Layout({ title, children }: Props) {
+export function Layout({ title }: Props) {
     return (
         <div className="layout">
             <Sidebar title={title} navLink={links}/>
-            <main className="main-content">{children}</main>
+            <main className="main-content"><Outlet /></main>
         </div>
     );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./SideBar.css";
 import type { navLinks } from "./navlinks.interface"
+import { NavLink } from "react-router-dom";
 
 interface Props {
     title: string,
@@ -18,7 +19,7 @@ export function Sidebar({ title, navLink }: Props) {
                 <nav className="sidebar-nav">
                     {
                         navLink?.map((link) => (
-                            <a key={link.label} href={link.url}>{link.label}</a>
+                            <NavLink key={link.label} to={link.url}>{link.label}</NavLink>
                         ))
                     }
                 </nav>
